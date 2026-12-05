@@ -326,6 +326,23 @@ section.bloque:nth-of-type(even) .marco::after{right:auto;left:-26px}
 .opciones{display:flex;gap:8px}.opciones label{flex:1;margin:0;padding:10px 6px;border:1px solid var(--gold);text-align:center;letter-spacing:.05em;text-transform:none;font-size:.9rem;cursor:pointer}
 .opciones input{display:none}.opciones label:has(input:checked){background:var(--gold-light);font-weight:500}
 .web{position:absolute;left:-9999px}
+.player{width:min(86vw,320px);margin:14px auto 0;text-align:center}
+.player input[type=range]{width:100%;height:4px;accent-color:var(--gold-dark);cursor:pointer}
+.p-btns{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.p-btns button{background:none;border:0;color:var(--gold-dark);width:38px;height:38px;display:grid;place-items:center;opacity:.5}
+.p-btns button.on{opacity:1}
+.p-btns svg{width:22px;height:22px;fill:currentColor}
+.p-btns .main{width:54px;height:54px;border-radius:50%;background:var(--gold-grad);color:#fff;opacity:1;box-shadow:0 6px 14px rgba(143,109,34,.4)}
+.p-btns .main svg{width:26px;height:26px}
+.p-btns .ic-pause{display:none}
+.player.playing .ic-play{display:none}
+.player.playing .ic-pause{display:block}
+.p-txt{font-family:var(--font-serif);font-size:1.05rem;margin-top:6px}
+.reservado{justify-content:center;gap:14px}
+.regalos{display:flex;gap:clamp(16px,6vw,40px);justify-content:center;flex-wrap:wrap;margin-top:18px}
+.regalo{flex:1 1 130px;max-width:220px}
+.regalo .detalle{font-size:1rem;margin-top:2px}
+body.sin-acceso #seal{display:none}
 </style>
 </head>
 <body class="locked">
@@ -396,6 +413,22 @@ section.bloque:nth-of-type(even) .marco::after{right:auto;left:-26px}
     <div class="nombre gold-text">Emily</div>
     <div class="divider">✦</div>
 
+    <div class="player" id="player">
+      <audio id="audio" src="musica/cancion.mp3" preload="metadata" loop></audio>
+      <input type="range" id="pBar" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción">
+      <div class="p-btns">
+        <button id="pMute" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button id="pBack" class="on" aria-label="Retroceder 10 segundos"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+        <button id="pPlay" class="main" aria-label="Reproducir o pausar">
+          <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button id="pFwd" class="on" aria-label="Adelantar 10 segundos"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+        <button id="pLoop" class="on" aria-label="Repetir"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+      </div>
+      <p class="p-txt" id="pTxt">Dale clic para reproducir mi canción</p>
+    </div>
+
     <!-- Aparece al terminar la primera vuelta del carrusel -->
     <button class="btn" id="btnContinuar">Continuar leyendo</button>
   </div>
@@ -460,11 +493,29 @@ section.bloque:nth-of-type(even) .marco::after{right:auto;left:-26px}
       <div class="marco"><svg class="flor" aria-hidden="true"><use href="#floral"/></svg>
         <svg class="icono" viewBox="0 0 48 48"><path d="M17 6 8 13l4 6 4-2v25h16V17l4 2 4-6-9-7c-1 4-4 6-7 6s-6-2-7-6Z"/></svg>
         <h2 class="gold-text">Vestimenta</h2>
+        <!-- ✏️ EDITAR: texto de vestimenta -->
+        <p class="texto">Agradecemos evitar el color negro y vinotinto ya que se encuentran reservados para la celebración.</p>
+        <div class="reservado"><i></i><i style="background:#722f37"></i></div>
+      </div>
+    </section>
 
-        <!-- ✏️ EDITAR: código de vestimenta -->
-        <div class="codigo-vestimenta">Aquí va el código de vestimenta<br>(ej. Formal / Semiformal)</div>
-
-        <div class="reservado"><i></i> Se reserva el color negro</div>
+    <!-- Regalo / Lluvia de sobres -->
+    <section class="bloque reveal">
+      <div class="marco"><svg class="flor" aria-hidden="true"><use href="#floral"/></svg>
+        <!-- ✏️ EDITAR: texto de introducción -->
+        <p class="texto">Tu compañía en este día tan especial es el mejor regalo, pero si deseas tener un obsequio con la quinceañera, nuestras opciones son:</p>
+        <div class="regalos">
+          <div class="regalo">
+            <svg class="icono" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="m5 13 19 15 19-15"/></svg>
+            <p class="texto"><strong>LLUVIA DE SOBRES</strong></p>
+          </div>
+          <div class="regalo">
+            <svg class="icono" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="9" rx="1.5"/><path d="M9 27v15h30V27M24 18v24M24 18c-3-8-12-9-12-4s9 4 12 4Zm0 0c3-8 12-9 12-4s-9 4-12 4Z"/></svg>
+            <p class="texto"><strong>REGALO</strong></p>
+            <!-- ✏️ EDITAR: detalle del regalo (opcional) -->
+            <p class="texto detalle">Nequi: 300 123 4567</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -530,7 +581,7 @@ const CONFIG = {
   // Dirección del servidor que guarda las confirmaciones en Excel.
   // Si abres la página desde el mismo servidor (node server.js) déjalo así.
   // Si la página está en otro sitio, pon la URL completa, ej. "https://tu-servidor.com/api/confirmar"
-  urlConfirmacion: "https://script.google.com/macros/s/AKfycbwzkrrs1SxyJtKzmQK7SZnHrLRjZrnsTHKYP4AfjqZ8lkGRghX3LFFZrHtk9tABwJdj/exec",
+  urlConfirmacion: "https://script.google.com/macros/s/AKfycbysjaqKWca7Rq4qos7GRhUc4HeJnXQTp-aKMP4Ryn9W7XdBKOVYqcQh9KK6NSJllIuo/exec",
 
   // Segundos que dura cada foto del carrusel (en milisegundos)
   tiempoFoto: 3500
@@ -726,6 +777,8 @@ function pintar(est, ahora){
   aviso.classList.toggle('mal', est === 'invalido' || est === 'error');
   btnConf.disabled = est !== 'valido';
   if (est === 'valido' && window._inv && !form.nombre.value) form.nombre.value = window._inv;
+  document.body.classList.toggle('sin-acceso', est === 'invalido');
+  if (est === 'invalido') document.getElementById('para').textContent = 'Esta invitación es personal. Abre el enlace que recibiste.';
 }
 (async () => {
   if (!TOKEN || CONFIG.urlConfirmacion.startsWith('PEGA')) return pintar('invalido');
@@ -736,6 +789,22 @@ function pintar(est, ahora){
     pintar(d.estado);
   }catch(_){ pintar('error'); }
 })();
+/* ===== Reproductor de música ===== */
+const audio = document.getElementById('audio'), player = document.getElementById('player'),
+      pBar = document.getElementById('pBar'), pTxt = document.getElementById('pTxt');
+const TXT_OFF = 'Dale clic para reproducir mi canción';
+function setPlaying(on){ player.classList.toggle('playing', on); pTxt.textContent = on ? 'Sonando mi canción 🎶' : TXT_OFF; }
+audio.addEventListener('play',  () => setPlaying(true));
+audio.addEventListener('pause', () => setPlaying(false));
+document.getElementById('pPlay').onclick = () =>
+  audio.paused ? audio.play().catch(() => pTxt.textContent = 'No se encontró la canción') : audio.pause();
+audio.addEventListener('timeupdate', () => { pBar.value = audio.duration ? audio.currentTime / audio.duration * 100 : 0; });
+pBar.addEventListener('input', () => { if (audio.duration) audio.currentTime = pBar.value / 100 * audio.duration; });
+document.getElementById('pBack').onclick = () => audio.currentTime = Math.max(0, audio.currentTime - 10);
+document.getElementById('pFwd').onclick  = () => audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+document.getElementById('pMute').onclick = e => { audio.muted = !audio.muted; e.currentTarget.classList.toggle('on', audio.muted); };
+document.getElementById('pLoop').onclick = e => { audio.loop = !audio.loop; e.currentTarget.classList.toggle('on', audio.loop); };
+document.getElementById('seal').addEventListener('click', () => audio.play().catch(() => {}));
 </script>
 </body>
 </html>
