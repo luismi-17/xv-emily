@@ -555,7 +555,6 @@ body.sin-acceso #seal{display:none}
         <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="Ej. 300 123 4567">
       </div>
       <div class="campo"><label>¿Asistirás?</label><div class="opciones"><label><input type="radio" name="asistencia" value="Sí" checked>Sí asistiré</label><label><input type="radio" name="asistencia" value="No">No podré</label></div></div>
-      <div class="campo"><label for="notas">Alergias / observaciones (opcional)</label><textarea id="notas" name="notas" rows="2" maxlength="200"></textarea></div>
       <input class="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="sub" style="font-size:.95rem">🔒 Invitación personal e intransferible: solo se puede confirmar una vez.</p>
       <div class="msg" id="msg" role="status"></div>
@@ -749,9 +748,7 @@ form.addEventListener('submit', async e => {
   btnEnviar.disabled = true; showMsg('Enviando…', false);
   try{
     // text/plain evita el "preflight" CORS, que Apps Script no soporta
-    const r = await fetch(CONFIG.urlConfirmacion, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ token:TOKEN, nombre, telefono, asistencia:form.asistencia.value, notas:form.notas.value.trim(), web:form.web.value }) });
-    const d = await r.json();
+    const d = await llamar({ action:'confirmar', token:TOKEN, nombre, telefono, asistencia:form.asistencia.value, web:form.web.value });
     if (!d.ok){ if (d.estado) pintar(d.estado); throw new Error(d.error || 'No se pudo enviar. Intenta de nuevo.'); }
     pintar('usado', true);
     showMsg('¡Gracias por confirmar, ' + nombre.split(' ')[0] + '! 💛', false, true);
