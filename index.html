@@ -760,6 +760,17 @@ function showMsg(t, err, ok){ msg.textContent = t; msg.className = 'msg' + (err 
 /* ============================================================
    Enlace de un solo uso: se valida con Google Sheets (Apps Script)
 ============================================================ */
+function llamar(params){
+  return new Promise((ok, fail) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement('script');
+    const t = setTimeout(() => { limpiar(); fail(new Error('timeout')); }, 15000);
+    function limpiar(){ clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = d => { limpiar(); ok(d); };
+    s.onerror = () => { limpiar(); fail(new Error('red')); };
+    s.src = CONFIG.urlConfirmacion + '?' + new URLSearchParams({ ...params, callback: cb });
+    document.head.appendChild(s);
+  });
+}
 const TOKEN = new URLSearchParams(location.search).get('token') || '';
 const aviso = document.getElementById('aviso'), btnConf = document.getElementById('btnConfirmar');
 function pintar(est, ahora){
